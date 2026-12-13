@@ -1,0 +1,55 @@
+---
+title: 配置项
+description: httpSchema 完整配置项参考
+---
+
+# 配置项
+
+## httpSchema(schema, options)
+
+| 选项 | 类型 | 默认值 | 说明 |
+|------|------|--------|------|
+| `adapter` | `Adapter` | 必填 | HTTP 适配器（如 `new FetchAdapter()`） |
+| `baseURL` | `string` | `schema.baseURL` | 全局基础 URL |
+| `dataType` | `DataType` | `schema.request[1]` | 默认数据序列化类型 |
+| `interceptors` | `InterceptorLike[]` | - | 请求/响应拦截器数组 |
+| `transformResponse` | `(res) => any` | - | 全局响应转换函数 |
+| `resolveType` | `(data?, options?) => string` | - | 动态路由函数，返回当前业务类型 |
+
+`adapter` 缺失时 `httpSchema` 直接抛错，不做隐式默认。
+
+## schema 顶层字段
+
+| 字段 | 类型 | 说明 |
+|------|------|------|
+| `baseURL` | `string` | 全局基础 URL，分组可覆盖 |
+| `request` | `[prefix, DataType]` | 路径前缀与数据格式，向下继承 |
+| `config` | `Partial<RequestConfig>` | 全局请求配置，向下继承 |
+| `items` | `HttpSchemaItem[] \| Record<key, leaf>` | 分组数组或叶子对象 |
+
+## 分组字段
+
+| 字段 | 类型 | 说明 |
+|------|------|------|
+| `type` | `string` | 业务类型标识，标记本组为 typed 分组 |
+| `request` | `[prefix, DataType]` | 与父级前缀拼接，覆盖 `dataType` |
+| `baseURL` | `string` | 覆盖基础 URL |
+| `prefix` / `suffix` | `string` | 函数名前缀/后缀，向下继承 |
+| `config` | `Partial<RequestConfig>` | 请求配置，与父级浅合并 |
+| `resources` | `(string \| ResourceDef)[]` | 展开为 CRUD 接口 |
+| `items` | `HttpSchemaItems` | 子分组或叶子 |
+
+## 叶子配置（第三个参数）
+
+`[method, path, config?]` 中 `config` 为 `Partial<RequestConfig>`，常用字段：
+
+| 字段 | 类型 | 说明 |
+|------|------|------|
+| `tags` | `string[]` | 标签，供拦截器筛选 |
+| `meta` | `Record<string, any>` | 自定义元数据 |
+| 其他 | `RequestConfig` 字段 | 透传给 `universal-request`，如 `headers`、`timeout` |
+
+## 相关
+
+- [拦截器](/interceptors)
+- [Typed API](/typed-api)

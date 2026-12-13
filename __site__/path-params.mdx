@@ -1,0 +1,36 @@
+---
+title: 路径参数
+description: 路径占位符 {id} / :param 自动替换
+---
+
+# 路径参数
+
+## 用法
+
+```ts
+// schema.ts
+export default {
+  baseURL: '/api',
+  request: ['', 'json'],
+  items: {
+    user: ['get', '/users/{id}'],
+    post: ['get', '/posts/:id/comments']
+  }
+};
+
+// 调用时传入占位符值
+await api.user({ id: 123 });   // GET /api/users/123
+await api.post({ id: 456 });   // GET /api/posts/456/comments
+```
+
+## 规则
+
+- 支持 `{param}` 和 `:param` 两种语法（由 `@jswork/path-dual-parser` 解析）
+- 占位符的值从请求 data 中提取，剩余字段作为请求体
+- GET/HEAD/DELETE 时剩余字段作为 query string
+- data 为 `FormData` 或非对象（字符串、数组）时整体作为 body，不参与占位符拆分
+
+## 相关
+
+- [基础用法](/basic-usage)
+- [RESTful 资源](/restful-resources)

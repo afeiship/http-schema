@@ -1,0 +1,78 @@
+---
+overview: true
+title: 介绍
+---
+
+# http-schema
+
+用声明式的 DSL 描述 HTTP 接口，编译成一组扁平、可直接调用的函数。支持 RESTful 资源自动展开、路径占位符、多业务线同构接口路由和拦截器。
+
+## 安装
+
+```bash
+pnpm add @jswork/http-schema @jswork/universal-request-adapter-fetch
+```
+
+`@jswork/http-schema` 本身不绑定 HTTP 客户端，请求由 `universal-request` 的 adapter 执行，浏览器用 `FetchAdapter`，小程序可换自己的 adapter。
+
+## 快速开始
+
+```ts
+// schema.ts
+export default {
+  baseURL: '/api',
+  request: ['', 'json'],
+  items: [
+    { resources: ['badges'] },                       // 自动生成 5 个 CRUD 接口
+    {
+      request: ['/v1', 'json'],                      // 分组路径前缀
+      items: { profile: ['get', '/me'] }             // 叶子：[method, path, config?]
+    }
+  ]
+};
+
+// api.ts
+import httpSchema from '@jswork/http-schema';
+import { FetchAdapter } from '@jswork/universal-request-adapter-fetch';
+import schema from './schema';
+
+const api = httpSchema(schema, {
+  adapter: new FetchAdapter(),
+  transformResponse: (res) => res.data
+});
+
+await api.badges_index();                  // GET    /api/badges
+await api.badges_show({ id: 1 });          // GET    /api/badges/1
+await api.badges_create({ title: 'x' });   // POST   /api/badges
+await api.profile();                       // GET    /api/v1/me
+```
+
+## 核心概念
+
+- **`items` 二态**：数组表示分组节点（可嵌套 `request`/`items`/`resources`）；对象表示接口叶子，`key` 即生成的函数名。
+- **`request: [prefix, format]`**：分组级路径前缀，向下继承；`format` 映射到 `dataType`。
+- **`resources`**：字符串数组自动生成 `_index/_show/_create/_update/_destroy`，对象数组支持 `only`/`except`。
+- **路径占位符**：`{id}` 与 `:param` 从请求数据中取值，剩余字段成为请求体（GET/HEAD/DELETE 转为 query）。
+- **`prefix` / `suffix`**：追加到函数名，分组内可覆盖。
+- **Typed API**：`type` 分组保留原始 key，通过 `api.typed(key)(data)` + `resolveType` 动态路由到当前业务线的路径。
+
+## 命令
+
+```bash
+pnpm typecheck   # TypeScript 类型检查
+pnpm build       # rslib 构建 CJS + ESM + d.ts
+pnpm test        # Bun 单元测试
+pnpm docs:dev    # 启动 Rspress 文档站
+pnpm docs:build  # 构建文档站到 doc_build/，并写入 Service Worker 构建指纹
+```
+
+## 目录
+
+```text
+├── src/                 # 库源码
+├── __tests__/           # Bun 测试
+├── __site__/            # Rspress 文档源、PWA manifest、SW 和更新提示组件
+├── scripts/stamp.mjs    # 把构建指纹写入文档站 SW
+├── rslib.config.ts      # 库构建配置
+└── tsconfig.json
+```

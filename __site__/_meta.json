@@ -1,0 +1,12 @@
+[
+  { "type": "file", "name": "index", "label": "介绍" },
+  { "type": "file", "name": "basic-usage", "label": "基础用法" },
+  { "type": "file", "name": "restful-resources", "label": "RESTful 资源" },
+  { "type": "file", "name": "typed-api", "label": "Typed API" },
+  { "type": "file", "name": "path-params", "label": "路径参数" },
+  { "type": "file", "name": "prefix-suffix", "label": "前缀与后缀" },
+  { "type": "file", "name": "interceptors", "label": "拦截器" },
+  { "type": "file", "name": "schema-config", "label": "配置项" },
+  { "type": "file", "name": "dsl-rules", "label": "DSL 规则" },
+  { "type": "file", "name": "api", "label": "API" }
+]

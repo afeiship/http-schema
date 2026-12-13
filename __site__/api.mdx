@@ -1,0 +1,72 @@
+---
+title: API
+description: 导出符号与类型定义
+---
+
+# API
+
+## 默认导出
+
+```ts
+import httpSchema from '@jswork/http-schema';
+
+const api = httpSchema(schema, options);
+```
+
+### 参数
+
+| 名称 | 类型 | 说明 |
+| --- | --- | --- |
+| `schema` | `HttpSchemaConfig` | DSL 配置 |
+| `options` | `HttpSchemaOptions?` | 运行时选项，`adapter` 必填 |
+
+### 返回
+
+`ApiInstance` —— 平铺的接口函数集合：
+
+```ts
+type ApiFunction = (data?: any, options?: Record<string, any>) => Promise<any>;
+
+type ApiInstance = Record<string, ApiFunction> & {
+  typed: (key: string) => ApiFunction;
+};
+```
+
+- `api[item.id](data?, callOptions?)`：调用普通接口，`callOptions` 会覆盖本次请求配置
+- `api.typed(key)(data?, callOptions?)`：调用 typed 接口，每次按 `resolveType` 选择路径
+
+## 类型导出
+
+```ts
+import type {
+  HttpSchemaConfig,
+  HttpSchemaItem,
+  HttpSchemaItems,
+  HttpSchemaLeaf,
+  HttpSchemaLeafRecord,
+  HttpSchemaOptions,
+  ResourceDef,
+  ApiItem,
+  ApiInstance,
+  ApiFunction,
+  DataType,
+  InterceptorLike,
+  Adapter,
+  RequestConfig
+} from '@jswork/http-schema';
+```
+
+`DataType`、`InterceptorLike`、`Adapter`、`RequestConfig` 直接取自 `@jswork/universal-request-core` 并重新导出。
+
+## CommonJS
+
+```js
+const { default: httpSchema } = require('@jswork/http-schema');
+```
+
+CJS 产物不把默认导出提到模块顶层，`require()` 后需通过 `.default` 取 `httpSchema`。
+
+## 相关
+
+- [配置项](/schema-config)
+- [DSL 规则](/dsl-rules)
