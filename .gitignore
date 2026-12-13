@@ -9,4 +9,8 @@ package-lock.json
 .idea
 .vscode
 dist
+doc_build
+__site__/doc_build
+.rspress
+
 *.local.json

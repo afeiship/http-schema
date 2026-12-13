@@ -1,0 +1,80 @@
+---
+title: 拦截器
+description: 请求拦截器、响应拦截器与 transformResponse
+---
+
+# 拦截器
+
+## 用法
+
+```ts
+import httpSchema from '@jswork/http-schema';
+import { FetchAdapter } from '@jswork/universal-request-adapter-fetch';
+
+const api = httpSchema(schema, {
+  adapter: new FetchAdapter(),
+  transformResponse: (res) => res.data,
+  interceptors: [
+    {
+      request: (config) => {
+        config.headers = { ...config.headers, Authorization: 'Bearer xxx' };
+        return config;
+      },
+      response: (res) => {
+        console.log('response:', res);
+        return res;
+      }
+    }
+  ]
+});
+```
+
+## 按接口标记分流
+
+叶子第三个参数 `config` 里的 `tags` / `meta` 会透传到请求配置，拦截器据此只处理特定接口：
+
+```ts
+// schema.ts
+items: {
+  categories_root: ['get', '/categories/root', { tags: ['paginate'] }],
+  badges_top: ['get', '/badges/top', { tags: ['paginate'], meta: { pageSize: 3 } }]
+}
+```
+
+```ts
+// 给带 paginate 标记的接口统一包一层分页结构
+const paginateInterceptor = () => ({
+  id: 'paginate',
+  response: (res: any) => {
+    if (!res.config?.tags?.includes('paginate')) return res;
+    if (Array.isArray(res.data)) {
+      const pageSize = res.config?.meta?.pageSize ?? 10;
+      res.data = { items: res.data, total: res.data.length, page: 1, pageSize };
+    }
+    return res;
+  }
+});
+
+// 按接口 id 精确命中单个接口
+const byNameInterceptor = () => ({
+  id: 'by-name',
+  response: (res: any) => {
+    if (res.config?.id === 'v1_categories_root' && Array.isArray(res.data)) {
+      res.data = res.data.map((item: any) => ({ ...item, _fromRoot: true }));
+    }
+    return res;
+  }
+});
+```
+
+## 规则
+
+- 拦截器是实现 `id` + `request`/`response` 钩子的工厂函数，顺序即数组顺序
+- `request` 钩子在发送前执行，可改 `url`/`headers`/`payload` 等请求配置
+- `request`/`response` 钩子都按数组顺序执行（`error` 钩子才反向），`transformResponse` 在全部响应钩子之后执行
+- 请求配置上可读到 `id`（完整函数名）、`key`（原始 key）、`tags`、`meta`
+
+## 相关
+
+- [基础用法](/basic-usage)
+- [配置项](/schema-config)

@@ -1,10 +1,65 @@
 {
-  "name": "http-schema-monorepo",
-  "private": true,
-  "scripts": {
-    "build": "pnpm --filter @jswork/http-schema build",
-    "test": "pnpm --filter @jswork/http-schema test",
-    "example": "pnpm --filter example dev"
+  "name": "@jswork/http-schema",
+  "version": "3.0.8",
+  "description": "A parser for HTTP schema DSL, supporting RESTful APIs and path parsing.",
+  "npmClient": "pnpm",
+  "packageManager": "pnpm@10.22.0",
+  "main": "dist/index.cjs.js",
+  "module": "dist/index.esm.js",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.esm.js",
+      "require": "./dist/index.cjs.js"
+    }
   },
-  "license": "MIT"
+  "files": [
+    "dist"
+  ],
+  "sideEffects": false,
+  "prettier": "@jswork/style-guide/prettier",
+  "scripts": {
+    "build": "rslib",
+    "dev": "rslib --watch",
+    "typecheck": "tsc --noEmit",
+    "test": "bun test",
+    "docs:dev": "rspress dev -c __site__/rspress.config.ts",
+    "docs:build": "rspress build -c __site__/rspress.config.ts && node scripts/stamp.mjs",
+    "docs:preview": "rspress preview",
+    "release": "release-it",
+    "prepublishOnly": "pnpm typecheck && pnpm build && bun test"
+  },
+  "dependencies": {
+    "@jswork/path-dual-parser": "^1.0.3",
+    "@jswork/universal-request-core": "^1.0.11"
+  },
+  "license": "MIT",
+  "devDependencies": {
+    "@jswork/build-stamp": "^1.0.1",
+    "@jswork/react-pwa-promotion": "^1.1.1",
+    "@jswork/style-guide": "^1.0.3",
+    "@jswork/universal-request-adapter-fetch": "^1.0.11",
+    "@rslib/core": "^1.1.2",
+    "@rspress/core": "^2.2.0",
+    "@types/node": "^20.12.11",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "prettier": "^3.3.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "typescript": "^5.5.4"
+  },
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org"
+  },
+  "homepage": "https://js.work",
+  "keywords": [
+    "http-schema",
+    "dsl",
+    "restful",
+    "typescript",
+    "rslib"
+  ]
 }

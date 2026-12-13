@@ -9,27 +9,25 @@
 ## Installation
 
 ```shell
-yarn add @jswork/http-schema
+pnpm add @jswork/http-schema @jswork/universal-request-adapter-fetch
 ```
 
 ## Quick Start
 
-```js
-// 1. Define your API schema
+```ts
 // schema.ts
 export default {
   baseURL: '/api',
   request: ['', 'json'],
   items: [
-    { resources: ['badges'] },
+    { resources: ['badges'] },                 // auto CRUD
     {
-      request: ['/v1', 'json'],
-      items: { profile: ['get', '/me'] }
+      request: ['/v1', 'json'],                // group path prefix
+      items: { profile: ['get', '/me'] }       // leaf: [method, path, config?]
     }
   ]
 };
 
-// 2. Create API instance
 // api.ts
 import httpSchema from '@jswork/http-schema';
 import { FetchAdapter } from '@jswork/universal-request-adapter-fetch';
@@ -37,50 +35,47 @@ import schema from './schema';
 
 const api = httpSchema(schema, {
   adapter: new FetchAdapter(),
+  transformResponse: (res) => res.data
 });
 
-// 3. Use the API
-await api.badges_index();       // GET /api/badges
-await api.badges_show({ id: 1 });  // GET /api/badges/1
-await api.profile();            // GET /api/v1/me
+await api.badges_index();                  // GET /api/badges
+await api.badges_show({ id: 1 });          // GET /api/badges/1
+await api.profile();                       // GET /api/v1/me
 ```
 
-## Features
+## Docs
 
-| # | Doc | Description |
-|---|-----|-------------|
-| 01 | [Basic Usage](docs/features/01-basic-usage.md) | DSL 定义 & 创建 API 实例 |
-| 02 | [RESTful Resources](docs/features/02-restful-resources.md) | CRUD 自动生成 |
-| 03 | [Typed API](docs/features/03-typed-api.md) | 多业务线同构接口 |
-| 04 | [Path Params](docs/features/04-path-params.md) | 路径占位符 `{id}` / `:param` |
-| 05 | [Prefix & Suffix](docs/features/05-prefix-suffix.md) | 函数名前缀/后缀 |
-| 06 | [Interceptors](docs/features/06-interceptors.md) | 请求拦截器 & transformResponse |
-| 07 | [Schema Config](docs/features/07-schema-config.md) | 完整配置项参考 |
-| 08 | [DSL Rules](docs/features/08-dsl-rules.md) | 全套 DSL 规则参考 |
+- [Basic Usage](./__site__/basic-usage.mdx): DSL definition & creating an API instance
+- [RESTful Resources](./__site__/restful-resources.mdx): auto CRUD from `resources`
+- [Typed API](./__site__/typed-api.mdx): multi-business-line routing via `type` + `resolveType`
+- [Path Params](./__site__/path-params.mdx): `{id}` / `:param` placeholders
+- [Prefix & Suffix](./__site__/prefix-suffix.mdx): function name prefix/suffix
+- [Interceptors](./__site__/interceptors.mdx): request/response hooks & `transformResponse`
+- [Schema Config](./__site__/schema-config.mdx): full options reference
+- [DSL Rules](./__site__/dsl-rules.mdx): complete DSL rule reference
+- [API](./__site__/api.mdx): exported symbols and types
 
-## Monorepo Structure
+## Development
 
+```shell
+pnpm install
+pnpm typecheck
+pnpm test      # bun test
+pnpm build     # rslib -> dist/index.esm.js, dist/index.cjs.js, dist/index.d.ts
+pnpm docs:dev
 ```
-http-schema/
-├── packages/
-│   └── core/          # Core library (@jswork/http-schema)
-│       ├── src/       # Source code
-│       ├── __tests__/ # Tests
-│       └── package.json
-├── apps/
-│   └── example/       # Demo application (Vite + React)
-└── docs/              # Specifications, plans, and feature docs
-```
+
+## CommonJS
+
+`require('@jswork/http-schema')` returns the module namespace; the parser is `require('@jswork/http-schema').default`.
 
 ## License
 
-Code released under [the MIT license](https://github.com/afeiship/http-schema/blob/main/LICENSE.txt).
+Code released under the MIT license in [LICENSE.txt](./LICENSE.txt).
 
 [version-image]: https://img.shields.io/npm/v/@jswork/http-schema
 [version-url]: https://npmjs.org/package/@jswork/http-schema
-
 [license-image]: https://img.shields.io/npm/l/@jswork/http-schema
 [license-url]: https://github.com/afeiship/http-schema/blob/main/LICENSE.txt
-
 [download-image]: https://img.shields.io/npm/dm/@jswork/http-schema
 [download-url]: https://www.npmjs.com/package/@jswork/http-schema
