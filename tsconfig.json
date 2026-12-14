@@ -15,6 +15,7 @@
   },
   "include": [
     "src",
+    "rspress.config.ts",
     "node_modules/@types"
   ]
 }

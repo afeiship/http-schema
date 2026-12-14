@@ -3,17 +3,15 @@ import { defineConfig } from '@rspress/core';
 
 const PKG_NAME = '@jswork/http-schema';
 const BASE = process.env.DOC_BASE || '/';
-const DOC_ROOT = __dirname;
+// 配置文件在仓库根，文档源（mdx / 静态资源 / PWA 组件）仍在 __site__/
+const SITE_ROOT = path.join(__dirname, '__site__');
 
 export default defineConfig({
-  root: DOC_ROOT,
+  root: SITE_ROOT,
   title: 'http-schema',
   description: 'A parser for HTTP schema DSL, supporting RESTful APIs and path parsing.',
   lang: 'zh',
   base: BASE,
-  route: {
-    exclude: ['rspress.config.ts'],
-  },
   head: [
     ['link', { rel: 'manifest', href: `${BASE}manifest.webmanifest` }],
     ['link', { rel: 'icon', type: 'image/png', href: `${BASE}icon-192.png` }],
@@ -24,7 +22,7 @@ export default defineConfig({
     ['meta', { name: 'apple-mobile-web-app-status-bar-style', content: 'black-translucent' }],
     ['meta', { name: 'apple-mobile-web-app-title', content: 'http-schema' }],
   ],
-  globalUIComponents: [path.join(DOC_ROOT, '_pwa-update.tsx')],
+  globalUIComponents: [path.join(SITE_ROOT, '_pwa-update.tsx')],
   builderConfig: {
     source: {
       define: {
@@ -33,7 +31,7 @@ export default defineConfig({
     },
     resolve: {
       alias: {
-        [PKG_NAME]: path.join(DOC_ROOT, '..', 'src'),
+        [PKG_NAME]: path.join(__dirname, 'src'),
       },
     },
   },

@@ -34,8 +34,8 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 - 无 UMD 构建（原 tsup 的 umd 分支已删除）
 
 文档站与 PWA：
-- Rspress v2 源文件和配置都在 `__site__/`，CLI 通过 `-c __site__/rspress.config.ts` 加载
-- `rspress.config.ts` 必须配置 `route.exclude`，否则 Rspress 会把配置文件误识别成页面组件
+- `rspress.config.ts` 在**仓库根**（Rspress CLI 默认发现），文档源（mdx / 静态资源 / PWA 组件）仍在 `__site__/`，配置里用 `root: __site__` 指过去
+- 配置文件已不在文档根目录内，因此不需要 `route.exclude` 之类的排除项
 - 页面顺序由 `__site__/_meta.json` 控制
 - `__site__/public/sw.js`、manifest、图标和 `__site__/_pwa-update.tsx` 用于文档站 PWA
 - SW 不调用 `skipWaiting()`；等待用户确认后由 `@jswork/react-pwa-promotion/native` 发送 `SKIP_WAITING`

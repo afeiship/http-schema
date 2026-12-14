@@ -24,8 +24,8 @@
     "dev": "rslib --watch",
     "typecheck": "tsc --noEmit",
     "test": "bun test",
-    "docs:dev": "rspress dev -c __site__/rspress.config.ts",
-    "docs:build": "rspress build -c __site__/rspress.config.ts && node scripts/stamp.mjs",
+    "docs:dev": "rspress dev",
+    "docs:build": "rspress build && node scripts/stamp.mjs",
     "docs:preview": "rspress preview",
     "release": "release-it",
     "prepublishOnly": "pnpm typecheck && pnpm build && bun test"
