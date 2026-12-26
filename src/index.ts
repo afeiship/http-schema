@@ -1,5 +1,5 @@
 import { createRequest } from '@jswork/universal-request-core';
-import type { RequestConfig } from '@jswork/universal-request-core';
+import type { HttpMethod, RequestConfig } from '@jswork/universal-request-core';
 import { parse, params as extractParams } from '@jswork/path-dual-parser';
 import type { ApiItem, ApiInstance, HttpSchemaConfig, HttpSchemaOptions } from './types';
 import { parse as parseSchema } from './parser';
@@ -49,9 +49,9 @@ function executeRequest(opts: {
 
   const config: RequestConfig = {
     url: resolvedPath,
-    method: item.method.toUpperCase() as any,
+    method: item.method.toUpperCase() as HttpMethod,
     baseURL: item.baseURL || undefined,
-    dataType: (options?.dataType ?? item.dataType) as any,
+    dataType: options?.dataType ?? item.dataType,
     id: item.id,
     key: item.key,
     ...item.config,

@@ -22,7 +22,7 @@
   "scripts": {
     "build": "rslib",
     "dev": "rslib --watch",
-    "typecheck": "tsc --noEmit",
+    "typecheck": "tsc --noEmit && tsc --noEmit -p tsconfig.docs.json",
     "test": "bun test",
     "docs:dev": "rspress dev",
     "docs:build": "rspress build && node scripts/stamp.mjs",

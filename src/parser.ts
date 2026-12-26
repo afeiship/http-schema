@@ -7,6 +7,7 @@ import type {
   ApiItem,
   DataType,
   RequestConfig,
+  HttpSchemaMethod,
 } from './types';
 import { normalizeResources } from './rest';
 
@@ -82,7 +83,7 @@ function parseItems(
         id,
         key: rawKey,
         type: ctx.type,
-        method: method.toLowerCase(),
+        method: method.toLowerCase() as HttpSchemaMethod,
         fullPath,
         dataType: ctx.dataType,
         baseURL: ctx.baseURL,

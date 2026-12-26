@@ -25,11 +25,19 @@ const api = httpSchema(schema, options);
 `ApiInstance` —— 平铺的接口函数集合：
 
 ```ts
-type ApiFunction = (data?: any, options?: Record<string, any>) => Promise<any>;
+interface ApiFunction<TRes = any, TData = any> {
+  <R = TRes>(data?: TData, options?: Record<string, any>): Promise<R>;
+}
 
 type ApiInstance = Record<string, ApiFunction> & {
   typed: (key: string) => ApiFunction;
 };
+```
+
+调用签名自带泛型，可以直接标注返回数据，不必再 `as Promise<T>`：
+
+```ts
+api.tasks_list<Task[]>({ status: 'all' }).then((tasks) => tasks.length);
 ```
 
 - `api[item.id](data?, callOptions?)`：调用普通接口，`callOptions` 会覆盖本次请求配置
@@ -49,14 +57,43 @@ import type {
   ApiItem,
   ApiInstance,
   ApiFunction,
+  HttpSchemaMethod,
   DataType,
   InterceptorLike,
   Adapter,
-  RequestConfig
+  RequestConfig,
+  UnifiedInterceptor,
+  HttpResponse,
+  RequestInterceptor,
+  ResponseInterceptor,
+  ErrorInterceptor,
+  HttpMethod,
+  ResponseType
 } from '@jswork/http-schema';
 ```
 
-`DataType`、`InterceptorLike`、`Adapter`、`RequestConfig` 直接取自 `@jswork/universal-request-core` 并重新导出。
+`DataType`、`InterceptorLike`、`Adapter`、`RequestConfig`、`UnifiedInterceptor`、`HttpMethod`、`ResponseType` 直接取自 `@jswork/universal-request-core` 并重新导出；`HttpResponse` 是 core 的 `Response<T>` 别名，避免与 DOM 全局 `Response` 撞名。
+
+### 拦截器类型
+
+`RequestInterceptor` / `ResponseInterceptor` / `ErrorInterceptor` 是在 `UnifiedInterceptor` 上把对应阶段的方法收成必填的窄契约，写单阶段拦截器时直接用它标注：
+
+```ts
+import type { RequestInterceptor } from '@jswork/http-schema';
+
+const tokenInterceptor: RequestInterceptor = {
+  id: 'site-token',
+  request: (config) => {
+    config.headers = { ...config.headers, 'x-site-token': readToken() };
+    return config;
+  },
+};
+```
+
+### DSL 方法与 transformResponse
+
+- `HttpSchemaMethod = HttpMethod | Lowercase<HttpMethod>`：DSL 叶子里的 method 大小写都合法，拼错在编译期就报错
+- `transformResponse?: (res: HttpResponse) => any`：入参是完整的 `Response`（`data` / `status` / `headers` / `config`），不再是 `any`
 
 ## CommonJS
 

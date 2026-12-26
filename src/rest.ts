@@ -1,7 +1,7 @@
-import type { HttpSchemaLeaf, HttpSchemaLeafRecord, ResourceDef } from './types';
+import type { HttpSchemaLeafRecord, HttpSchemaMethod, ResourceDef } from './types';
 
 // REST 模板表
-const REST_TEMPLATES: Record<string, [string, string]> = {
+const REST_TEMPLATES: Record<string, [HttpSchemaMethod, string]> = {
   index: ['get', '/{name}'],
   show: ['get', '/{name}/{id}'],
   create: ['post', '/{name}'],
@@ -25,7 +25,7 @@ function expandResource(
     const [method, tpl] = REST_TEMPLATES[action];
     const path = tpl.replace('{name}', name);
     const key = resPrefix + name + '_' + action + resSuffix;
-    result[key] = [method, path] as HttpSchemaLeaf;
+    result[key] = [method, path];
   });
   return result;
 }
