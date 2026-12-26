@@ -10,7 +10,7 @@ package-lock.json
 .vscode
 dist
 doc_build
-__site__/doc_build
+__sites__/doc_build
 .rspress
 
 *.local.json

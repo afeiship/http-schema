@@ -34,10 +34,10 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 - 无 UMD 构建（原 tsup 的 umd 分支已删除）
 
 文档站与 PWA：
-- `rspress.config.ts` 在**仓库根**（Rspress CLI 默认发现），文档源（mdx / 静态资源 / PWA 组件）仍在 `__site__/`，配置里用 `root: __site__` 指过去
+- `rspress.config.ts` 在**仓库根**（Rspress CLI 默认发现），文档源（mdx / 静态资源 / PWA 组件）仍在 `__sites__/`，配置里用 `root: __sites__` 指过去
 - 配置文件已不在文档根目录内，因此不需要 `route.exclude` 之类的排除项
-- 页面顺序由 `__site__/_meta.json` 控制
-- `__site__/public/sw.js`、manifest、图标和 `__site__/_pwa-update.tsx` 用于文档站 PWA
+- 页面顺序由 `__sites__/_meta.json` 控制
+- `__sites__/public/sw.js`、manifest、图标和 `__sites__/_pwa-update.tsx` 用于文档站 PWA
 - SW 不调用 `skipWaiting()`；等待用户确认后由 `@jswork/react-pwa-promotion/native` 发送 `SKIP_WAITING`
 - GitHub Actions 使用官方 Pages artifact 方案部署，`DOC_BASE=/http-schema/`，不创建 `gh-pages` 分支
 
@@ -48,5 +48,5 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 - 包管理器：**pnpm**，锁文件需要提交，CI 使用 `--frozen-lockfile`
 - 测试：Bun test（隐式使用 `bun:test` 的 `expect`）
 - `devDependencies` 里的 `@jswork/universal-request-adapter-fetch` 只供测试和示例使用，不是运行期依赖
-- 源码更新后：`README.md`、`llms.txt` 与 `__site__/*.mdx` 必须同步更新（保持文档与实际导出/用法一致）
+- 源码更新后：`README.md`、`llms.txt` 与 `__sites__/*.mdx` 必须同步更新（保持文档与实际导出/用法一致）
 - `docs/superpowers/**` 是内部设计与历史记录，不进文档站

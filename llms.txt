@@ -60,7 +60,7 @@ await api.profile();
 http-schema/
 ├── src/                  # Library source and public exports
 ├── __tests__/            # Bun test specs
-├── __site__/
+├── __sites__/
 │   ├── public/           # Documentation PWA manifest, icons, and sw.js
 │   ├── _pwa-update.tsx   # Rspress global PWA update component
 │   ├── index.mdx         # Docs pages (basic-usage, restful-resources, ...)

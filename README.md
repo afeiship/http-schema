@@ -45,15 +45,15 @@ await api.profile();                       // GET /api/v1/me
 
 ## Docs
 
-- [Basic Usage](./__site__/basic-usage.mdx): DSL definition & creating an API instance
-- [RESTful Resources](./__site__/restful-resources.mdx): auto CRUD from `resources`
-- [Typed API](./__site__/typed-api.mdx): multi-business-line routing via `type` + `resolveType`
-- [Path Params](./__site__/path-params.mdx): `{id}` / `:param` placeholders
-- [Prefix & Suffix](./__site__/prefix-suffix.mdx): function name prefix/suffix
-- [Interceptors](./__site__/interceptors.mdx): request/response hooks & `transformResponse`
-- [Schema Config](./__site__/schema-config.mdx): full options reference
-- [DSL Rules](./__site__/dsl-rules.mdx): complete DSL rule reference
-- [API](./__site__/api.mdx): exported symbols and types
+- [Basic Usage](./__sites__/basic-usage.mdx): DSL definition & creating an API instance
+- [RESTful Resources](./__sites__/restful-resources.mdx): auto CRUD from `resources`
+- [Typed API](./__sites__/typed-api.mdx): multi-business-line routing via `type` + `resolveType`
+- [Path Params](./__sites__/path-params.mdx): `{id}` / `:param` placeholders
+- [Prefix & Suffix](./__sites__/prefix-suffix.mdx): function name prefix/suffix
+- [Interceptors](./__sites__/interceptors.mdx): request/response hooks & `transformResponse`
+- [Schema Config](./__sites__/schema-config.mdx): full options reference
+- [DSL Rules](./__sites__/dsl-rules.mdx): complete DSL rule reference
+- [API](./__sites__/api.mdx): exported symbols and types
 
 ## Development
 
